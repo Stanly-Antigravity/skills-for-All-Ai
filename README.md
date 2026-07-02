@@ -1,34 +1,45 @@
-# Gemini Agent & Antigravity Custom Skills
+# Gemini & Antigravity AI Custom Skills
 
-مجموعه‌ای از مهارت‌های سفارشی (Custom Skills) برای دستیار هوشمند Gemini و Antigravity جهت خودکارسازی کارهای مختلف.
+A collection of custom skills for the Gemini Enterprise Agent Platform and Antigravity coding assistant to automate development tasks, database administration, scientific research, and more.
 
-## لیست مهارت‌ها (Skills List)
-این مخزن شامل مهارت‌های زیر است:
-* **caveman**: حالت گفتگوی بسیار فشرده برای کاهش مصرف توکن.
-* *(می‌توانید مهارت‌های دیگر خود را در این بخش لیست کنید)*
+## Installation & Usage
 
-## نحوه نصب (Installation)
+To install and use these skills in your Gemini/Antigravity workspace:
 
-برای نصب و استفاده از این مهارت‌ها در محیط Gemini خود، مراحل زیر را دنبال کنید:
+### Method 1: Manual Copy
+1. Download the skill folder(s) you need.
+2. Copy them to the local skills directory on your machine:
+   * **Windows:** `C:\Users\<Your-Username>\.gemini\config\skills\`
+   * **macOS / Linux:** `~/.gemini/config/skills/`
 
-### روش اول: کپی دستی (Manual Copy)
-1. پوشه مهارت مورد نظر خود را دانلود کنید.
-2. آن را در مسیر زیر در سیستم خود کپی کنید:
-   * **ویندوز:** `C:\Users\<Your-Username>\.gemini\config\skills\`
-   * **مک و لینوکس:** `~/.gemini/config/skills/`
-
-### روش دوم: استفاده از `skills.json`
-می‌توانید مسیر مهارت‌ها را به صورت پویا در فایل `skills.json` در پوشه ریشه تنظیمات خود تعریف کنید:
+### Method 2: Dynamic Reference via `skills.json`
+You can reference the local path of the downloaded repository in your custom configuration file (`skills.json` inside your customizations root):
 ```json
 {
   "entries": [
-    { "path": "مسیر/پوشه/دانلود/شده" }
+    { "path": "path/to/cloned/repository/skills" }
   ]
 }
 ```
 
-## راهنمای توسعه‌دهندگان (Developer Guide)
-برای به‌روزرسانی یا اضافه کردن مهارت‌های جدید از سیستم محلی به این مخزن:
-1. اسکریپت `export-skills.ps1` را اجرا کنید تا پوشه‌های مهارت کپی شوند.
-2. لیست مهارت‌ها در آرایه `$SkillsToExport` داخل اسکریپت قابل تنظیم است.
+---
 
+## Developer Guide (Export & Sync)
+
+If you have added new skills locally and want to export all of them to this repository:
+
+1. Open PowerShell in this folder.
+2. Allow script execution for the session (if needed):
+   ```powershell
+   Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+   ```
+3. Run the export script to sync all skills from your global directory to this workspace:
+   ```powershell
+   .\export-skills.ps1
+   ```
+4. Commit and push your changes to GitHub:
+   ```powershell
+   git add .
+   git commit -m "Update and export all skills"
+   git push
+   ```
